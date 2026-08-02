@@ -17,8 +17,7 @@
 
   <main id="home" class="page active">
     <section class="hero container">
-      <div class="hero-copy"><p class="eyebrow">Simple nutrition, made personal</p><h1>Eat well.<br><em>Feel your best.</em></h1><p class="lead">Discover a daily calorie target that suits your body, your goals, and the way you move through life.</p><button class="button" type="button" data-go-to="calculator">Calculate my calories <span aria-hidden="true">→</span></button></div>
-      <div class="hero-art" aria-label="Healthy food illustration" role="img"><div class="plate"><div class="avocado"><i></i></div><div class="tomato"></div><div class="leaf"></div></div><div class="floating-card card-one"><b><span></span> Personalized plan</b><small>Built around you</small></div><div class="floating-card card-two"><b>Daily energy</b><small>Know your numbers</small></div></div>
+      <div class="hero-copy"><p class="eyebrow">A clearer starting point for nutrition</p><h1>Your body.<br><em>Your baseline.</em></h1><p class="lead">Get a practical daily calorie target shaped around your body, your movement, and your goal.</p><a class="button" href="#calculator" data-go-to="calculator">Calculate my calories <span aria-hidden="true">→</span></a><p class="hero-footnote">A simple estimate for weight loss, maintenance, or gain.</p></div>
     </section>
   </main>
 
@@ -43,16 +42,17 @@
       <div class="about-intro"><p class="eyebrow">A little perspective</p><h1>Nutrition starts<br>with <em>knowing yourself.</em></h1><p>We made Nourish to turn a confusing question — “how much should I eat?” — into a calm, useful starting point.</p></div>
       <div class="about-statement"><span class="statement-mark">“</span><p>Numbers can guide your choices. They should never define your worth.</p></div>
       <div class="about-grid"><article><span>01</span><h2>Simple by design</h2><p>Enter a few everyday details and get clear calorie estimates without a complicated setup.</p></article><article><span>02</span><h2>Built around balance</h2><p>Whether your goal is to lose, maintain, or gain, the calculator shows each path side by side.</p></article><article><span>03</span><h2>For real life</h2><p>Use the result as a flexible guide, then listen to your body and adjust with care.</p></article></div>
-      <div class="about-action"><div><p class="eyebrow">Ready when you are</p><h2>Find your daily starting point.</h2></div><button class="button" type="button" data-go-to="calculator">Use the calculator <span aria-hidden="true">→</span></button></div>
+      <div class="about-action"><div><p class="eyebrow">Ready when you are</p><h2>Find your daily starting point.</h2></div><a class="button" href="#calculator" data-go-to="calculator">Use the calculator <span aria-hidden="true">→</span></a></div>
     </section>
   </main>
   <footer>© 2026 Nourish · A mindful approach to everyday nutrition</footer>
   <script>
     const pages = document.querySelectorAll('.page');
-    function showPage(id) { pages.forEach(page => page.classList.toggle('active', page.id === id)); history.replaceState(null, '', '#' + id); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function showPage(id) { if (!document.getElementById(id)) return; pages.forEach(page => page.classList.toggle('active', page.id === id)); location.hash = id; window.scrollTo({ top: 0, behavior: 'smooth' }); }
     document.querySelectorAll('[data-page-link], [data-go-to]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); showPage(link.dataset.pageLink || link.dataset.goTo); }));
     document.getElementById('calorie-form').addEventListener('submit', event => { event.preventDefault(); const age = +document.getElementById('age').value; const height = +document.getElementById('height').value; const weight = +document.getElementById('weight').value; const activity = +document.getElementById('activity').value; const gender = document.querySelector('input[name="gender"]:checked').value; const bmr = gender === 'male' ? 10 * weight + 6.25 * height - 5 * age + 5 : 10 * weight + 6.25 * height - 5 * age - 161; const maintenance = Math.round(bmr * activity); document.getElementById('maintain').textContent = maintenance.toLocaleString(); document.getElementById('lose').textContent = Math.max(1200, maintenance - 500).toLocaleString(); document.getElementById('gain').textContent = (maintenance + 350).toLocaleString(); const results = document.getElementById('results'); results.classList.add('show'); results.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
-    if (location.hash === '#calculator') showPage('calculator');
+    window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (document.getElementById(id)) pages.forEach(page => page.classList.toggle('active', page.id === id)); });
+    if (location.hash && document.getElementById(location.hash.slice(1))) showPage(location.hash.slice(1));
   </script>
 </body>
 </html>
