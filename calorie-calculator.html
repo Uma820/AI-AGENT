@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nourish — Calorie Calculator</title>
+  <link rel="stylesheet" href="style.css" />
   <style>
     :root { --ink:#1b2b28; --muted:#6d7c78; --green:#175f4d; --mint:#ddf2e8; --cream:#fffdf8; --coral:#f26a55; --line:#dce5df; }
     * { box-sizing:border-box; } html { scroll-behavior:smooth; }
@@ -25,7 +26,7 @@
   </style>
 </head>
 <body>
-  <nav><a class="brand" href="#home" onclick="showPage('home')">nourish<span>.</span></a><div class="navlinks"><a href="#home" onclick="showPage('home')">Home</a><a href="#calculator" class="button" onclick="showPage('calculator')">Calorie calculator</a></div></nav>
+  <nav><a class="brand" href="#home" onclick="showPage('home')">nourish<span>.</span></a><div class="navlinks"><a href="#home" onclick="showPage('home')">Home</a><a href="#about" onclick="showPage('about')">About</a><a href="#calculator" class="button" onclick="showPage('calculator')">Calorie calculator</a></div></nav>
   <main id="home" class="page active">
     <section class="hero"><div><div class="eyebrow">Simple nutrition, made personal</div><h1>Eat well.<br><em>Feel your best.</em></h1><p>Discover a daily calorie target that suits your body, your goals, and the way you move through life.</p><button class="cta" onclick="showPage('calculator')">Calculate my calories →</button></div><div class="visual"><div class="plate"><div class="avocado"><div class="pit"></div></div><div class="tomato"></div><div class="leaf"></div></div><div class="float-card one"><span class="dot"></span>Personalized plan<small>Built around you</small></div><div class="float-card two">Daily energy<small>Know your numbers</small></div></div></section>
   </main>
@@ -40,7 +41,16 @@
       </div><button class="submit" type="submit">Calculate my calorie targets</button></form>
       <div class="results" id="results"><h2>Your estimated daily targets</h2><p class="note">Based on the Mifflin–St Jeor equation and your activity level.</p><div class="cards"><article class="result-card loss"><small>LOSE WEIGHT</small><div class="kcal" id="lose">—</div><p>calories per day<br>~0.5 kg per week</p></article><article class="result-card maintain"><small>MAINTAIN WEIGHT</small><div class="kcal" id="maintain">—</div><p>calories per day<br>your estimated balance</p></article><article class="result-card gain"><small>GAIN WEIGHT</small><div class="kcal" id="gain">—</div><p>calories per day<br>~0.25–0.5 kg per week</p></article></div><p class="disclaimer">These are general estimates, not medical advice. Your needs can vary with health conditions, medications, pregnancy, and other factors. Consult a qualified healthcare professional for personal guidance.</p></div>
       </section></div>
-  </main><footer>© 2026 Nourish · A mindful approach to everyday nutrition</footer>
+  </main>
+  <main id="about" class="page">
+    <section class="about-page container">
+      <div class="about-intro"><p class="eyebrow">A little perspective</p><h1>Nutrition starts<br>with <em>knowing yourself.</em></h1><p>We made Nourish to turn a confusing question — “how much should I eat?” — into a calm, useful starting point.</p></div>
+      <div class="about-statement"><span class="statement-mark">“</span><p>Numbers can guide your choices. They should never define your worth.</p></div>
+      <div class="about-grid"><article><span>01</span><h2>Simple by design</h2><p>Enter a few everyday details and get clear calorie estimates without a complicated setup.</p></article><article><span>02</span><h2>Built around balance</h2><p>Whether your goal is to lose, maintain, or gain, the calculator shows each path side by side.</p></article><article><span>03</span><h2>For real life</h2><p>Use the result as a flexible guide, then listen to your body and adjust with care.</p></article></div>
+      <div class="about-action"><div><p class="eyebrow">Ready when you are</p><h2>Find your daily starting point.</h2></div><button class="cta" type="button" onclick="showPage('calculator')">Use the calculator →</button></div>
+    </section>
+  </main>
+  <footer>© 2026 Nourish · A mindful approach to everyday nutrition</footer>
   <script>
     function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
     document.getElementById('calorieForm').addEventListener('submit', function(e) { e.preventDefault(); const age=+ageEl.value, height=+heightEl.value, weight=+weightEl.value, activity=+activityEl.value; const gender=document.querySelector('input[name="gender"]:checked').value; const bmr=gender==='male' ? 10*weight+6.25*height-5*age+5 : 10*weight+6.25*height-5*age-161; const maintenance=Math.round(bmr*activity); document.getElementById('maintain').textContent=maintenance.toLocaleString(); document.getElementById('lose').textContent=Math.max(1200,maintenance-500).toLocaleString(); document.getElementById('gain').textContent=(maintenance+350).toLocaleString(); const results=document.getElementById('results'); results.classList.add('show'); results.scrollIntoView({behavior:'smooth',block:'nearest'}); });
