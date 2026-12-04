@@ -3,56 +3,736 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simple daily calorie calculator.">
-  <title>Nourish — Calorie Calculator</title>
+  <meta name="description" content="Nourish — A calm, science-backed daily calorie and macro calculator built on the Mifflin-St Jeor equation.">
+  <title>Nourish — Daily Calorie &amp; Energy Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home" data-page-link="home">nourish<span>.</span></a>
-      <div class="nav-links"><a href="#home" data-page-link="home">Home</a><a href="#about" data-page-link="about">About</a><a class="nav-cta" href="#calculator" data-page-link="calculator">Calorie calculator</a></div>
-    </nav>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner" id="header-inner">
+      <a class="brand" href="#hero">nourish<span>.</span></a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#hero" aria-current="page">Overview</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="nav-cta" href="#calculator">Calorie calculator</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="home" class="page active">
-    <section class="hero container">
-      <div class="hero-frame"><div class="hero-copy"><p class="eyebrow">Personal daily energy, made simple</p><h1>Fuel the<br><em>life you want.</em></h1><p class="lead">A small calculation can make everyday nutrition feel a lot less complicated.</p><a class="button" href="#calculator" data-go-to="calculator">Find my calorie target <span aria-hidden="true">→</span></a></div><div class="cal-mark" aria-hidden="true"><span>CAL</span><b>01</b><i></i><small>YOUR DAILY<br>ENERGY GUIDE</small></div></div>
-    </section>
-  </main>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-frame">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal daily energy, made simple</p>
+          <h1>Fuel the<br><em>life you want.</em></h1>
+          <p class="hero-lead">
+            Turn everyday nutrition from guesswork into a calm, practical baseline. Calculate your daily calorie and macro targets in under thirty seconds.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#calculator">Find my calorie target <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#how-it-works">How we calculate</a>
+          </div>
+          <ul class="hero-specs">
+            <li>
+              <strong>Mifflin–St Jeor</strong>
+              <span>Clinical BMR equation</span>
+            </li>
+            <li>
+              <strong>5 Activity Tiers</strong>
+              <span>Sedentary to athlete</span>
+            </li>
+            <li>
+              <strong>100% Private</strong>
+              <span>Runs locally in browser</span>
+            </li>
+          </ul>
+        </div>
 
-  <main id="calculator" class="page">
-    <section class="calculator-page container"><div class="section-heading"><p class="eyebrow">Your daily energy guide</p><h1>Calorie calculator</h1><p>Enter a few details to see estimated calorie targets for your goal.</p></div>
-      <div class="calculator-shell">
-        <form id="calorie-form" class="calculator-form"><h2>Tell us about yourself</h2><p>All fields help us create a more accurate estimate.</p>
-          <div class="form-grid">
-            <label>Age<input id="age" type="number" min="15" max="100" placeholder="e.g. 28" required></label>
-            <fieldset><legend>Gender</legend><div class="gender-options"><label><input name="gender" type="radio" value="male" required><span>Male</span></label><label><input name="gender" type="radio" value="female"><span>Female</span></label></div></fieldset>
-            <label>Height (cm)<input id="height" type="number" min="100" max="250" placeholder="e.g. 170" required></label>
-            <label>Weight (kg)<input id="weight" type="number" min="30" max="300" step="0.1" placeholder="e.g. 65" required></label>
-            <label class="full">Activity level<select id="activity" required><option value="">Select your usual activity</option><option value="1.2">Sedentary — little or no exercise</option><option value="1.375">Lightly active — exercise 1–3 days/week</option><option value="1.55">Moderately active — exercise 3–5 days/week</option><option value="1.725">Very active — exercise 6–7 days/week</option><option value="1.9">Extra active — physical job or intense training</option></select></label>
-          </div><button class="calculate-button" type="submit">Calculate my calorie targets</button>
-        </form>
-        <section id="results" class="results" aria-live="polite"><h2>Your estimated daily targets</h2><p class="results-intro">Based on the Mifflin–St Jeor equation and your activity level.</p><div class="result-grid"><article class="result-card loss"><small>LOSE WEIGHT</small><strong id="lose">—</strong><p>calories per day<br>~0.5 kg per week</p></article><article class="result-card maintain"><small>MAINTAIN WEIGHT</small><strong id="maintain">—</strong><p>calories per day<br>your estimated balance</p></article><article class="result-card gain"><small>GAIN WEIGHT</small><strong id="gain">—</strong><p>calories per day<br>~0.25–0.5 kg per week</p></article></div><p class="disclaimer">These are general estimates, not medical advice. Consult a qualified healthcare professional for personal guidance.</p></section>
+        <div class="cal-dial-wrap">
+          <div class="cal-dial" aria-hidden="true">
+            <div class="cal-dial-ring"></div>
+            <span class="cal-dial-dot"></span>
+            <div class="cal-dial-core">
+              <span class="cal-dial-code">CAL · 01</span>
+              <strong class="cal-dial-value" id="dial-preview">2,150</strong>
+              <span class="cal-dial-unit" id="dial-label">SAMPLE KCAL / DAY</span>
+            </div>
+          </div>
+          <p class="cal-dial-caption">Your daily energy guide · Metric &amp; Imperial</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The methodology</p>
+          <h2>Three steps from resting energy to daily balance.</h2>
+          <p>No mystery formulas or hidden paywalls. Nourish uses the Mifflin–St Jeor equation—widely regarded by dietitians as the most reliable baseline estimate.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01 / BASELINE</span>
+            <h3>Basal Metabolic Rate</h3>
+            <p>We estimate the energy your body uses at complete rest based on your age, biological sex, height, and current weight.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02 / MOVEMENT</span>
+            <h3>Activity Multiplier</h3>
+            <p>Your BMR is scaled by your weekly movement—from desk-bound routines (×1.2) to physically demanding training (×1.9).</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03 / DIRECTION</span>
+            <h3>Goal Calibration</h3>
+            <p>We present three clear paths side by side: gentle fat loss (−500 kcal), steady maintenance, and lean gain (+350 kcal).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calorie Calculator -->
+    <section id="calculator" class="section calculator-section">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">Your daily energy guide</p>
+          <h2>Calorie &amp; macro calculator</h2>
+          <p>Enter a few everyday details to see estimated daily targets tailored to your routine.</p>
+        </div>
+
+        <div class="calculator-shell">
+          <form id="calorie-form" class="calculator-form" aria-labelledby="calc-form-title">
+            <div class="form-top">
+              <div>
+                <h3 id="calc-form-title">Tell us about yourself</h3>
+                <p>All calculations happen privately on your device.</p>
+              </div>
+              <div class="unit-toggle" role="group" aria-label="Measurement units">
+                <button type="button" id="unit-metric" aria-pressed="true">Metric (cm / kg)</button>
+                <button type="button" id="unit-imperial" aria-pressed="false">Imperial (ft / lbs)</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="age">Age (years)</label>
+                <span id="age-hint" class="field-hint">Between 15 and 100</span>
+                <input
+                  id="age"
+                  name="age"
+                  type="number"
+                  inputmode="numeric"
+                  min="15"
+                  max="100"
+                  placeholder="e.g. 28"
+                  aria-describedby="age-hint"
+                  data-error="age-error"
+                  required
+                >
+                <div id="age-error" class="error-msg">Error: Enter an age between 15 and 100.</div>
+              </div>
+
+              <fieldset class="field" id="gender-fieldset">
+                <legend>Biological sex (for BMR formula)</legend>
+                <div class="gender-options">
+                  <div class="gender-option">
+                    <input id="gender-male" name="gender" type="radio" value="male" required data-error="gender-error">
+                    <label for="gender-male">Male</label>
+                  </div>
+                  <div class="gender-option">
+                    <input id="gender-female" name="gender" type="radio" value="female">
+                    <label for="gender-female">Female</label>
+                  </div>
+                </div>
+                <div id="gender-error" class="error-msg">Error: Select an option for biological sex.</div>
+              </fieldset>
+
+              <!-- Metric Height -->
+              <div class="field" id="height-metric-wrap">
+                <label for="height-cm">Height (cm)</label>
+                <span id="height-cm-hint" class="field-hint">Between 100 and 250 cm</span>
+                <input
+                  id="height-cm"
+                  name="height_cm"
+                  type="number"
+                  inputmode="numeric"
+                  min="100"
+                  max="250"
+                  placeholder="e.g. 170"
+                  aria-describedby="height-cm-hint"
+                  data-error="height-cm-error"
+                  required
+                >
+                <div id="height-cm-error" class="error-msg">Error: Enter a height between 100 and 250 cm.</div>
+              </div>
+
+              <!-- Imperial Height -->
+              <div class="field" id="height-imperial-wrap" hidden>
+                <label for="height-ft">Height (ft &amp; in)</label>
+                <span id="height-imp-hint" class="field-hint">Feet (3–8) and inches (0–11)</span>
+                <div class="height-imperial">
+                  <input
+                    id="height-ft"
+                    name="height_ft"
+                    type="number"
+                    inputmode="numeric"
+                    min="3"
+                    max="8"
+                    placeholder="ft (e.g. 5)"
+                    aria-label="Height in feet"
+                    aria-describedby="height-imp-hint"
+                    data-error="height-imp-error"
+                    disabled
+                  >
+                  <input
+                    id="height-in"
+                    name="height_in"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="11"
+                    placeholder="in (e.g. 7)"
+                    aria-label="Height in inches"
+                    aria-describedby="height-imp-hint"
+                    data-error="height-imp-error"
+                    disabled
+                  >
+                </div>
+                <div id="height-imp-error" class="error-msg">Error: Enter feet (3–8) and inches (0–11).</div>
+              </div>
+
+              <!-- Weight -->
+              <div class="field">
+                <label for="weight" id="weight-label">Weight (kg)</label>
+                <span id="weight-hint" class="field-hint">Between 30 and 300 kg</span>
+                <input
+                  id="weight"
+                  name="weight"
+                  type="number"
+                  inputmode="decimal"
+                  min="30"
+                  max="300"
+                  step="0.1"
+                  placeholder="e.g. 65"
+                  aria-describedby="weight-hint"
+                  data-error="weight-error"
+                  required
+                >
+                <div id="weight-error" class="error-msg">Error: Enter a weight within the valid range.</div>
+              </div>
+
+              <div class="field full">
+                <label for="activity">Weekly activity level</label>
+                <select id="activity" name="activity" data-error="activity-error" required>
+                  <option value="">Select your usual activity</option>
+                  <option value="1.2">Sedentary — little or no exercise (×1.2)</option>
+                  <option value="1.375">Lightly active — exercise 1–3 days/week (×1.375)</option>
+                  <option value="1.55">Moderately active — exercise 3–5 days/week (×1.55)</option>
+                  <option value="1.725">Very active — exercise 6–7 days/week (×1.725)</option>
+                  <option value="1.9">Extra active — physical job or intense training (×1.9)</option>
+                </select>
+                <div id="activity-error" class="error-msg">Error: Choose your usual weekly activity level.</div>
+              </div>
+            </div>
+
+            <button class="calculate-button" type="submit">Calculate my calorie targets</button>
+          </form>
+
+          <section id="results" class="results" aria-live="polite" tabindex="-1">
+            <div class="results-header">
+              <div>
+                <h3>Your estimated daily targets</h3>
+              </div>
+              <span class="bmr-pill" id="bmr-readout">BMR: — kcal</span>
+            </div>
+
+            <div class="result-grid">
+              <article class="result-card loss">
+                <small>LOSE WEIGHT</small>
+                <strong id="lose">—</strong>
+                <p>kcal / day · ~0.5 kg (1 lb) per week</p>
+              </article>
+
+              <article class="result-card maintain">
+                <small>MAINTAIN WEIGHT</small>
+                <strong id="maintain">—</strong>
+                <p>kcal / day · your estimated balance</p>
+              </article>
+
+              <article class="result-card gain">
+                <small>GAIN WEIGHT</small>
+                <strong id="gain">—</strong>
+                <p>kcal / day · ~0.25–0.5 kg per week</p>
+              </article>
+            </div>
+
+            <div class="macro-panel">
+              <div class="macro-panel-head">
+                <strong>Suggested balanced macros (for maintenance)</strong>
+                <span>30% Protein · 40% Carbs · 30% Fats</span>
+              </div>
+              <div class="macro-bar" aria-hidden="true">
+                <span class="macro-bar-protein"></span>
+                <span class="macro-bar-carbs"></span>
+                <span class="macro-bar-fat"></span>
+              </div>
+              <dl class="macro-list">
+                <div>
+                  <dt>Protein</dt>
+                  <dd id="macro-protein">— g</dd>
+                </div>
+                <div>
+                  <dt>Carbohydrates</dt>
+                  <dd id="macro-carbs">— g</dd>
+                </div>
+                <div>
+                  <dt>Healthy Fats</dt>
+                  <dd id="macro-fat">— g</dd>
+                </div>
+              </dl>
+            </div>
+
+            <p class="disclaimer">
+              These are general estimates, not medical advice. Individual needs vary with health conditions, medications, pregnancy, and body composition. Consult a qualified healthcare professional for personal guidance.
+            </p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy / About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">A little perspective</p>
+          <h2>Nutrition starts with knowing yourself.</h2>
+          <p>We built Nourish to turn a stressful question—“how much should I eat?”—into a calm, transparent starting point.</p>
+        </div>
+
+        <figure class="about-statement">
+          <blockquote>
+            “Numbers can <em>guide your choices.</em> They should never define your worth.”
+          </blockquote>
+          <figcaption>Nourish Core Principle</figcaption>
+        </figure>
+
+        <div class="about-grid">
+          <article>
+            <span>01</span>
+            <h3>Simple by design</h3>
+            <p>Enter five everyday details and get clear calorie and macro estimates without creating an account or downloading an app.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Built around balance</h3>
+            <p>Whether your goal is fat loss, steady maintenance, or building strength, Nourish shows every path side by side.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Made for real life</h3>
+            <p>Use your result as a flexible weekly compass, then listen to your energy, hunger, and recovery—and adjust with care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">Common questions</p>
+          <h2>Everything you need to know</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>How accurate is the Mifflin–St Jeor equation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" hidden>
+              <p>Clinical studies show Mifflin–St Jeor estimates resting metabolic rate within ±10% for most adults. Track your weight trend over 2–3 weeks and adjust by 100–150 kcal if needed.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>Why is there a 1,200 kcal floor on the weight-loss target?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" hidden>
+              <p>Going below 1,200 kcal per day makes it difficult to meet essential protein, vitamin, and mineral needs without medical supervision. A moderate deficit is safer and easier to sustain.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>How are the protein, carb, and fat grams calculated?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" hidden>
+              <p>We show a balanced 30% protein / 40% carbohydrate / 30% fat split based on your maintenance calories, using 4 kcal per gram for protein and carbs and 9 kcal per gram for fats.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>Do you store or share any of my measurements?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel" hidden>
+              <p>No. Everything runs locally in your browser with zero tracking, zero cookies, and no server requests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-cta">
+      <div class="container closing-cta-inner">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Find your daily starting point.</h2>
+        </div>
+        <a class="button" href="#calculator">Use the calculator <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
-  <main id="about" class="page">
-    <section class="about-page container">
-      <div class="about-intro"><p class="eyebrow">A little perspective</p><h1>Nutrition starts<br>with <em>knowing yourself.</em></h1><p>We made Nourish to turn a confusing question — “how much should I eat?” — into a calm, useful starting point.</p></div>
-      <div class="about-statement"><span class="statement-mark">“</span><p>Numbers can guide your choices. They should never define your worth.</p></div>
-      <div class="about-grid"><article><span>01</span><h2>Simple by design</h2><p>Enter a few everyday details and get clear calorie estimates without a complicated setup.</p></article><article><span>02</span><h2>Built around balance</h2><p>Whether your goal is to lose, maintain, or gain, the calculator shows each path side by side.</p></article><article><span>03</span><h2>For real life</h2><p>Use the result as a flexible guide, then listen to your body and adjust with care.</p></article></div>
-      <div class="about-action"><div><p class="eyebrow">Ready when you are</p><h2>Find your daily starting point.</h2></div><a class="button" href="#calculator" data-go-to="calculator">Use the calculator <span aria-hidden="true">→</span></a></div>
-    </section>
-  </main>
-  <footer>© 2026 Nourish · A mindful approach to everyday nutrition</footer>
+
+  <footer class="site-footer">
+    © 2026 Nourish · A mindful approach to everyday nutrition
+  </footer>
+
   <script>
-    const pages = document.querySelectorAll('.page');
-    function showPage(id) { if (!document.getElementById(id)) return; pages.forEach(page => page.classList.toggle('active', page.id === id)); location.hash = id; window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    document.querySelectorAll('[data-page-link], [data-go-to]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); showPage(link.dataset.pageLink || link.dataset.goTo); }));
-    document.getElementById('calorie-form').addEventListener('submit', event => { event.preventDefault(); const age = +document.getElementById('age').value; const height = +document.getElementById('height').value; const weight = +document.getElementById('weight').value; const activity = +document.getElementById('activity').value; const gender = document.querySelector('input[name="gender"]:checked').value; const bmr = gender === 'male' ? 10 * weight + 6.25 * height - 5 * age + 5 : 10 * weight + 6.25 * height - 5 * age - 161; const maintenance = Math.round(bmr * activity); document.getElementById('maintain').textContent = maintenance.toLocaleString(); document.getElementById('lose').textContent = Math.max(1200, maintenance - 500).toLocaleString(); document.getElementById('gain').textContent = (maintenance + 350).toLocaleString(); const results = document.getElementById('results'); results.classList.add('show'); results.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
-    window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (document.getElementById(id)) pages.forEach(page => page.classList.toggle('active', page.id === id)); });
-    if (location.hash && document.getElementById(location.hash.slice(1))) showPage(location.hash.slice(1));
+    // Feature-detect native Popover API and load polyfill only if missing
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Responsive Navbar (Inline when it fits, native popover when narrow)
+    // -----------------------------------------------------------------------
+    const header = document.getElementById("site-header");
+    const headerInner = document.getElementById("header-inner");
+    const siteMenu = document.getElementById("site-menu");
+    let lastHeaderWidth = 0;
+
+    function updateNavLayout() {
+      const currentWidth = header.clientWidth;
+      const isWideNow = header.classList.contains("is-wide");
+      if (!isWideNow && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) {
+        return;
+      }
+      lastHeaderWidth = currentWidth;
+
+      const wasOpen = siteMenu.matches(":popover-open");
+      header.classList.add("is-measuring", "is-wide");
+      siteMenu.removeAttribute("popover");
+
+      const fits = headerInner.scrollWidth <= headerInner.clientWidth;
+      if (!fits) {
+        header.classList.remove("is-wide");
+        siteMenu.setAttribute("popover", "auto");
+        if (wasOpen && siteMenu.showPopover) {
+          siteMenu.showPopover();
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove("is-measuring");
+      });
+    }
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(updateNavLayout);
+      ro.observe(header);
+      ro.observe(siteMenu);
+    }
+    updateNavLayout();
+
+    // Close mobile popover when a nav link is clicked & update aria-current
+    const navLinks = siteMenu.querySelectorAll("a");
+    function setActiveNavLink(targetId) {
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${targetId}`) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const id = link.getAttribute("href")?.slice(1);
+        if (id) setActiveNavLink(id);
+        if (siteMenu.hasAttribute("popover") && siteMenu.matches(":popover-open") && siteMenu.hidePopover) {
+          siteMenu.hidePopover();
+        }
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const trackedSections = ["hero", "how-it-works", "calculator", "about", "faq"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActiveNavLink(visible.target.id);
+        },
+        { rootMargin: "-35% 0px -50% 0px", threshold: [0.1, 0.4] }
+      );
+      trackedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. Unit Toggle (Metric <-> Imperial)
+    // -----------------------------------------------------------------------
+    let currentUnit = "metric";
+    const btnMetric = document.getElementById("unit-metric");
+    const btnImperial = document.getElementById("unit-imperial");
+    const heightMetricWrap = document.getElementById("height-metric-wrap");
+    const heightImperialWrap = document.getElementById("height-imperial-wrap");
+    const heightCmInput = document.getElementById("height-cm");
+    const heightFtInput = document.getElementById("height-ft");
+    const heightInInput = document.getElementById("height-in");
+    const weightInput = document.getElementById("weight");
+    const weightLabel = document.getElementById("weight-label");
+    const weightHint = document.getElementById("weight-hint");
+
+    function setUnit(unit) {
+      currentUnit = unit;
+      const isMetric = unit === "metric";
+      btnMetric.setAttribute("aria-pressed", String(isMetric));
+      btnImperial.setAttribute("aria-pressed", String(!isMetric));
+
+      heightMetricWrap.hidden = !isMetric;
+      heightImperialWrap.hidden = isMetric;
+      heightCmInput.disabled = !isMetric;
+      heightCmInput.required = isMetric;
+      heightFtInput.disabled = isMetric;
+      heightFtInput.required = !isMetric;
+      heightInInput.disabled = isMetric;
+      heightInInput.required = !isMetric;
+
+      if (isMetric) {
+        weightLabel.textContent = "Weight (kg)";
+        weightHint.textContent = "Between 30 and 300 kg";
+        weightInput.min = "30";
+        weightInput.max = "300";
+        weightInput.placeholder = "e.g. 65";
+      } else {
+        weightLabel.textContent = "Weight (lbs)";
+        weightHint.textContent = "Between 66 and 660 lbs";
+        weightInput.min = "66";
+        weightInput.max = "660";
+        weightInput.placeholder = "e.g. 145";
+      }
+      weightInput.value = "";
+    }
+
+    btnMetric.addEventListener("click", () => setUnit("metric"));
+    btnImperial.addEventListener("click", () => setUnit("imperial"));
+
+    // -----------------------------------------------------------------------
+    // 3. Accessible Form Validation & ARIA Sync
+    // -----------------------------------------------------------------------
+    const form = document.getElementById("calorie-form");
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.classList.add("visually-hidden");
+    document.body.append(announcer);
+
+    let announceTimer;
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+
+    function linkError(el, shown) {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
+    }
+
+    function announceError(el) {
+      const errorEl = document.getElementById(el.dataset.error);
+      if (!errorEl) return;
+      clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announceTimer = setTimeout(() => {
+        announcer.textContent = errorEl.textContent.trim();
+      }, 450);
+    }
+
+    function syncAria(el, announce = false) {
+      if (!el.matches || !el.matches("input, select")) return;
+      const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
+      const invalid = supportsUserInvalid
+        ? el.matches(":user-invalid")
+        : !el.validity.valid && flagged.has(el);
+
+      if (invalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute("aria-invalid", "true");
+        el.classList.add("user-invalid-fallback");
+        linkError(el, true);
+        flagged.add(el);
+      } else {
+        el.setAttribute("aria-invalid", "false");
+        el.classList.remove("user-invalid-fallback");
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+      }
+    }
+
+    form.querySelectorAll("input, select").forEach((el) => {
+      el.setAttribute("aria-invalid", "false");
+    });
+
+    form.addEventListener("blur", (e) => {
+      flagged.add(e.target);
+      syncAria(e.target, true);
+    }, true);
+
+    form.addEventListener("input", (e) => {
+      if (e.target.getAttribute("aria-invalid") === "true") {
+        syncAria(e.target);
+      }
+    });
+
+    form.addEventListener("change", (e) => {
+      if (e.target.type === "radio") {
+        document.getElementById("gender-fieldset").classList.remove("has-error");
+      }
+      syncAria(e.target, true);
+    }, true);
+
+    form.addEventListener("invalid", (e) => {
+      flagged.add(e.target);
+      announced.add(e.target);
+      syncAria(e.target);
+      if (e.target.name === "gender") {
+        document.getElementById("gender-fieldset").classList.add("has-error");
+      }
+    }, true);
+
+    // -----------------------------------------------------------------------
+    // 4. Calorie & Macro Calculation
+    // -----------------------------------------------------------------------
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const age = Number(document.getElementById("age").value);
+      const activity = Number(document.getElementById("activity").value);
+      const gender = form.querySelector('input[name="gender"]:checked').value;
+
+      let heightCm;
+      let weightKg;
+      if (currentUnit === "metric") {
+        heightCm = Number(heightCmInput.value);
+        weightKg = Number(weightInput.value);
+      } else {
+        const feet = Number(heightFtInput.value);
+        const inches = Number(heightInInput.value || 0);
+        heightCm = (feet * 12 + inches) * 2.54;
+        weightKg = Number(weightInput.value) * 0.45359237;
+      }
+
+      const bmr = gender === "male"
+        ? 10 * weightKg + 6.25 * heightCm - 5 * age + 5
+        : 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
+
+      const maintenance = Math.round(bmr * activity);
+      const loss = Math.max(1200, maintenance - 500);
+      const gain = maintenance + 350;
+
+      document.getElementById("bmr-readout").textContent = `BMR: ${Math.round(bmr).toLocaleString()} kcal`;
+      document.getElementById("maintain").textContent = maintenance.toLocaleString();
+      document.getElementById("lose").textContent = loss.toLocaleString();
+      document.getElementById("gain").textContent = gain.toLocaleString();
+
+      // Balanced 30/40/30 macros for maintenance
+      const proteinG = Math.round((maintenance * 0.30) / 4);
+      const carbsG = Math.round((maintenance * 0.40) / 4);
+      const fatG = Math.round((maintenance * 0.30) / 9);
+      document.getElementById("macro-protein").textContent = `${proteinG} g`;
+      document.getElementById("macro-carbs").textContent = `${carbsG} g`;
+      document.getElementById("macro-fat").textContent = `${fatG} g`;
+
+      // Update hero telemetry dial with user's personal maintenance target
+      document.getElementById("dial-preview").textContent = maintenance.toLocaleString();
+      document.getElementById("dial-label").textContent = "YOUR BALANCE / DAY";
+
+      const results = document.getElementById("results");
+      results.classList.add("show");
+      results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. Accessible FAQ Accordion
+    // -----------------------------------------------------------------------
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+      });
+    });
   </script>
 </body>
 </html>
