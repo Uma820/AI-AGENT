@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keen-chaja-3d627b.netlify.app/sitemap.xml
